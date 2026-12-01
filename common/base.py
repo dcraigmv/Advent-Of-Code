@@ -12,12 +12,17 @@ __status__ = "Development"
 
 import os.path
 import sys
+from abc import abstractmethod, abstractproperty
 from collections.abc import Callable
+from dataclasses import dataclass, field
+from typing import Any
 
+
+@dataclass
 class Base:
-    input: list = []
+    input: list = field(default_factory=list)
 
-    def __init__(self, input_path: str = None, map_function: Callable[[str], any] = str) -> None:
+    def __init__(self, input_path: str|None = None, map_function: Callable[[str], any] = str) -> None:
         """
         Initialise the puzzle object, read in the input, clean/cast it and store each line in `self.input`
         :param input_path: str, relative path from day directory to input file
@@ -38,3 +43,7 @@ class Base:
             # read all lines in passing it through a cast/clean/format function e.g.
             # `lambda x:x.split(" ")`   or just `int`
             self.input = map(map_function, f.readlines())
+
+    @abstractproperty
+    def solution(self) -> Any:
+        pass
