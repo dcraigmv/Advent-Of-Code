@@ -16,6 +16,7 @@ from common.base import Base
 
 
 class Puzzle(Base):
+    @property
     def solution(self):
 
         frequency = {}
@@ -30,4 +31,4 @@ class Puzzle(Base):
 
 if __name__ == "__main__":
     puzzle = Puzzle(map_function=int)
-    print(puzzle.solution())
+    print(puzzle.solution)
