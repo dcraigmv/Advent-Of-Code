@@ -13,11 +13,14 @@ __status__ = "Development"
 import os.path
 import sys
 from collections.abc import Callable
+from dataclasses import dataclass, field
 
+
+@dataclass
 class Base:
-    input: list = []
+    input: list = field(default_factory=list)
 
-    def __init__(self, input_path: str = None, map_function: Callable[[str], any] = str) -> None:
+    def __init__(self, input_path: str|None = None, map_function: Callable[[str], any] = str) -> None:
         """
         Initialise the puzzle object, read in the input, clean/cast it and store each line in `self.input`
         :param input_path: str, relative path from day directory to input file
