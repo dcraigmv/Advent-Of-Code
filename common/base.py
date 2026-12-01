@@ -12,8 +12,10 @@ __status__ = "Development"
 
 import os.path
 import sys
+from abc import abstractmethod, abstractproperty
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import Any
 
 
 @dataclass
@@ -41,3 +43,7 @@ class Base:
             # read all lines in passing it through a cast/clean/format function e.g.
             # `lambda x:x.split(" ")`   or just `int`
             self.input = map(map_function, f.readlines())
+
+    @abstractproperty
+    def solution(self) -> Any:
+        pass
