@@ -14,10 +14,11 @@ from common.base import Base
 
 
 class Puzzle(Base):
+    @property
     def solution(self):
         return self.input
 
 
 if __name__ == "__main__":
     puzzle = Puzzle()
-    print(puzzle.solution())
+    print(puzzle.solution)

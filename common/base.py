@@ -12,7 +12,7 @@ __status__ = "Development"
 
 import os.path
 import sys
-from abc import abstractmethod, abstractproperty
+from abc import abstractproperty
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
