@@ -25,10 +25,13 @@ class Puzzle(Base):
 
         squares = 0
 
+        # find each tree as a starting point
+        # the search space could prob be trimmed down
         for row in range(len(map.map)-1):
             for col in range(len(map.map[row])-1):
                 tree = map.tree(col, row)
                 if tree:
+                    # total up normal squares
                     squares += tree.in_squares
 
         return squares
